@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VIRALAI</title>
+<meta name="claude:search" content="VIRALAI is an app for planning and managing social media videos. Add video files, create projects and browse them in a library from a black and electric blue dashboard. Trim and beat-sync clips, export videos, get AI captions and feedback, plan posts and track results.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#14171c;--line:#272d36;--blue:#7fd4ff;--electric:#1677ff;--text:#fff;--muted:#a2adbb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Sora,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:90vh}
+aside{border-right:1px solid var(--line);padding:20px 12px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.04em;padding:0 10px}
+.tag{color:var(--blue);font-size:11px;padding:0 10px 18px;margin:0}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:10px;transition:.2s}
+nav a:hover{color:var(--text);background:var(--panel)}
+nav a[aria-current]{background:var(--electric);color:#fff}
+main{padding:28px;max-width:1100px;width:100%}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}
+p{margin:0 0 12px}.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;min-width:0}
+.hero{background:linear-gradient(120deg,#08234a,#14171c 70%);padding:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.grid .card{margin:0}.num{font-size:28px;font-weight:800;color:var(--blue)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+button,.btn{font:600 14px Sora,system-ui,sans-serif;background:var(--electric);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+button.alt{background:transparent;border:1px solid var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select,input[type=number]{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px}
+input[type=text]{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.item{border-top:1px solid var(--line);padding:12px 0;justify-content:space-between}
+.item div{min-width:0;overflow-wrap:anywhere}
+video{max-width:100%;max-height:220px;border-radius:10px;display:block;margin-top:8px}
+#menu{display:none}
+@media(max-width:760px){.app{display:block}aside{border:0;border-bottom:1px solid var(--line);padding:12px}.tag{padding-bottom:8px}#menu{display:block;margin-left:10px}nav{display:none}nav.open{display:block;margin-top:8px}main{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+main{max-width:1400px}.tile{color:var(--text);text-decoration:none;font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;margin:12px 0}
+#cv{max-width:100%;max-height:52vh;justify-self:center;align-self:center;border:1px solid var(--line)}
+#insp{margin:0;max-height:52vh;overflow:auto}#insp label{display:block;margin-bottom:8px}#insp input[type=range]{width:100%}
+.pick{border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.scroll{overflow-x:auto;background:var(--panel);border-radius:12px;margin-top:10px;padding:8px}
+#tl{position:relative;user-select:none;touch-action:pan-y}
+.ruler{position:relative;height:22px;font-size:11px;color:var(--muted)}.ruler span{position:absolute}
+.trk{position:relative;height:38px;border-top:1px solid var(--line)}
+.blk{position:absolute;top:3px;height:32px;border-radius:6px;overflow:hidden;white-space:nowrap;font-size:12px;padding:6px;cursor:grab;touch-action:none;background:#0b4db3}
+.blk.text{background:#6b3fb5}.blk.sticker{background:#9a5b00}.blk.overlay{background:#0b6b63}.blk.a{background:#1d6b2f}
+.blk.on{outline:2px solid #fff;outline-offset:-2px}.blk i{position:absolute;right:0;top:0;width:12px;height:100%;background:#fff8;cursor:ew-resize}
+#ph{position:absolute;top:0;bottom:0;width:2px;background:var(--blue);pointer-events:none}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+#dirBtn{position:fixed;right:18px;bottom:0;margin-bottom:18px;padding:env(safe-area-inset-bottom,0px) 0 0;width:58px;height:58px;border-radius:50%;font-size:26px;box-shadow:0 0 22px var(--blue);z-index:20}
+#dir{position:fixed;right:18px;bottom:0;margin-bottom:86px;width:min(360px,calc(100vw - 36px));height:min(520px,70vh);background:var(--panel);border:1px solid var(--blue);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;z-index:20;animation:up .2s}
+#dir[hidden]{display:none}@keyframes up{from{opacity:0;transform:translateY(12px)}}.dhead{justify-content:space-between}
+#msgs{flex:1;overflow:auto}.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 12px;border-radius:12px;background:var(--bg);margin:0 24px 8px 0}.msg.user{background:var(--electric);margin:0 0 8px 24px}
+#chips button{font-size:12px;padding:5px 8px}
+button,.btn,.tile,.blk{transition:transform .12s,filter .15s,box-shadow .15s,border-color .15s}
+button:hover,.tile:hover{filter:brightness(1.2);border-color:var(--blue)}button:active{transform:scale(.96)}button:disabled{opacity:.45;cursor:default}
+main.enter{animation:up .22s}.blk.on{box-shadow:0 0 10px var(--blue)}.blk.drag{z-index:5;transition:none;filter:brightness(1.3);cursor:grabbing}
+.trk{height:var(--trk,38px)}.blk{height:calc(var(--trk,38px) - 6px)}
+kbd{font:11px Sora,sans-serif;border:1px solid #fff5;border-radius:5px;padding:1px 5px}
+#help{background:var(--panel);color:var(--text);border:1px solid var(--blue);border-radius:16px;width:min(460px,92vw);max-height:80vh}#help[open]{animation:up .2s}#help::backdrop{background:#000b}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--panel);border:1px solid var(--blue);padding:9px 16px;border-radius:12px;transition:.2s;z-index:30}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal div{min-height:56px;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:12px}.cal em{display:block;background:var(--electric);border-radius:4px;padding:0 3px;font-style:normal;overflow:hidden;white-space:nowrap}
+#saved{position:fixed;left:12px;bottom:8px;font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">VIRALAI</div>
+  <p class="tag">Create. Edit. Post. Grow.</p>
+  <button id="menu" class="alt" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Main"></nav>
+</aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<input type="file" id="file" accept="video/*" multiple hidden>
+<script>
+const $ = id => document.getElementById(id);
+const pages = {
+  home:['Dashboard'],
+  'ai-editor':['AI Video Editor',4,'Describe the video you want and have your clips edited into it.'],
+  'manual-editor':['Manual Editor',3,'Timeline, trim, split, text, speed and export.'],
+  analyzer:['AI Video Analyzer',4,'Score a video’s hook, pacing and audio, with specific fixes.'],
+  autopilot:['Auto Pilot',7,'Captions, hashtags, scheduling and approved publishing.'],
+  accounts:['Social Accounts',6,'Connect TikTok, Instagram and YouTube through their official sign-in.'],
+  analytics:['Analytics',8,'Real views, likes, followers and growth charts from your accounts.'],
+  library:['Video Library'],
+  coach:['AI Growth Coach',8,'Advice based on how your own videos have performed.'],
+  subscription:['Subscription'],
+  prefs:['Settings']
+};
+let data = {name:'', projects:[]};
+try { data = Object.assign(data, JSON.parse(localStorage.getItem('viralai')) || {}); } catch(e) {}
+let saveFailed = false, confirmId = null;
+const videos = {}; // video previews last until the page is closed
+function save(){ try { localStorage.setItem('viralai', JSON.stringify(data)); saveFailed=false; } catch(e) { saveFailed=true; } }
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+const current = () => pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
+
+function addProject(name, fileUrl){
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  data.projects.unshift({id, name, hasVideo:!!fileUrl, date:new Date().toLocaleDateString()});
+  if(fileUrl) videos[id] = fileUrl;
+  save();
+}
+function list(items){
+  if(!items.length) return '<p class="muted">No projects yet. Upload a video or create a project to start.</p>';
+  return items.map(p => `<div class="row item"><div><strong>${esc(p.name)}</strong><br><span class="muted">${p.hasVideo?'Video':'Empty project'}, added ${esc(p.date)}</span>
+  ${videos[p.id] ? `<video src="${videos[p.id]}" controls playsinline></video>` : p.hasVideo ? '<br><span class="muted">Preview ended. Upload the file again to watch it.</span>' : ''}</div>
+  <button class="alt" data-del="${p.id}">${confirmId===p.id?'Confirm delete':'Delete'}</button></div>`).join('');
+}
+const actions = `<div class="row"><button data-act="upload">Upload video</button><button class="alt" data-act="new">Create new project</button></div>
+<form class="row" id="newForm" hidden style="margin-top:12px"><input type="text" id="pname" placeholder="Project name" aria-label="Project name" maxlength="60" required><button>Save project</button></form>`;
+
+function view(key){
+  const [title, stage, text] = pages[key];
+  if(key==='home'){
+    const stats = ['Total views','Total followers','Total likes','Videos published','Scheduled posts']
+      .map(s => `<div class="card"><div class="num">—</div>${s}<br><span class="muted">Not available yet</span></div>`).join('');
+    return `<section class="card hero"><h1>Welcome${data.name?', '+esc(data.name):''}</h1><p class="muted">Add your clips and start your next video.</p>${actions}</section>
+    <div class="grid">${stats}</div>
+    <div class="two"><section class="card"><h2>Recent projects</h2>${list(data.projects.slice(0,3))}</section>
+    <div><section class="card"><h2>Connected accounts</h2><p class="muted">None connected. TikTok, Instagram and YouTube need developer approval.</p><a href="#accounts" style="color:var(--blue)">View social accounts</a></section>
+    <section class="card"><h2>AI recommendations</h2><p class="muted">No recommendations yet. They need an AI service and your real video results.</p></section></div></div>`;
+  }
+  if(key==='library') return `<h1>${title}</h1><section class="card">${actions}<div style="margin-top:12px">${list(data.projects)}</div></section>`;
+  if(key==='subscription') return `<h1>${title}</h1><p class="muted">Planned plans. Payments are not connected, so nothing can be charged.</p><div class="grid">${
+    [['Free','$0','3 AI analyses a month, basic editing, limited AI help'],['Pro','$14.99','75 AI analyses, advanced editing, music sync, captions, scheduling, analytics'],['Premium','$29.99','150 AI analyses, Auto Pilot, advanced analytics, Growth Coach, priority processing']]
+    .map(p => `<div class="card"><h2>${p[0]}</h2><div class="num">${p[1]}</div><p class="muted">per month</p>${p[2]}</div>`).join('')}</div>`;
+  if(key==='prefs') return `<h1>${title}</h1><section class="card"><h2>Profile</h2><form class="row" id="nameForm"><input type="text" id="uname" aria-label="Your name" placeholder="Your name" maxlength="40" value="${esc(data.name)}"><button>Save name</button></form></section>
+    <section class="card"><h2>Your data</h2><p class="muted">Your name, project list, post plan and results are saved in this browser only. Video files are not saved.</p><button class="alt" data-del="all">${confirmId==='all'?'Confirm clear all':'Clear all data'}</button></section>
+    <section class="card"><h2>Account and security</h2><p class="muted">Login, password reset and account deletion need a hosted server.</p></section>`;
+  return `<h1>${title}</h1><section class="card hero"><h2>Coming in Stage ${stage}</h2><p>${text}</p><p class="muted">This feature does not work yet.</p><a href="#home" style="color:var(--blue)">Back to dashboard</a></section>`;
+}
+function render(){
+  const key = current();
+  $('nav').innerHTML = Object.entries(pages).map(([k,p]) => `<a href="#${k}" ${k===key?'aria-current="page"':''}>${p[0]}</a>`).join('');
+  $('main').innerHTML = (saveFailed?'<p class="card">This browser could not save your changes. They will be lost when you close the page.</p>':'') + view(key);
+}
+function closeMenu(){ $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded','false'); }
+$('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+window.addEventListener('hashchange', () => { confirmId=null; closeMenu(); render(); window.scrollTo(0,0); });
+$('main').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.act==='upload') $('file').click();
+  if(b.dataset.act==='new'){ $('newForm').hidden=false; $('pname').focus(); }
+  const id = b.dataset.del;
+  if(id){
+    if(confirmId!==id) confirmId=id;
+    else {
+      if(id==='all') data={name:'',projects:[]}; else data.projects=data.projects.filter(p=>p.id!==id);
+      confirmId=null; save();
+    }
+    render();
+  }
+});
+$('main').addEventListener('submit', e => {
+  e.preventDefault();
+  if(e.target.id==='newForm'){ const n=$('pname').value.trim(); if(!n) return; addProject(n); }
+  if(e.target.id==='nameForm'){ data.name=$('uname').value.trim(); save(); }
+  render();
+  if(e.target.id==='nameForm') e.submitter.textContent='Name saved';
+});
+$('file').onchange = e => {
+  [...e.target.files].filter(f=>f.type.startsWith('video/')).forEach(f => addProject(f.name, URL.createObjectURL(f)));
+  e.target.value=''; render();
+};
+render();
+</script>
+<script>
+let res=1,fps=30,mark='';const PRESETS={Cinematic:['Cinema','Fade',1],Velocity:['Vivid','Zoom',1.5],Sports:['Vivid','Slide',1],Gaming:['Cool','Zoom',1.5],Hype:['Vivid','Zoom',2],Aesthetic:['Dream','Fade',.5],Documentary:['None','Fade',1],Minimalist:['None','None',1]};
+function preset(n){const x=PRESETS[n];if(!x||!V.length)return false;keep();V.forEach(c=>{c.filter=x[0];c.trans=x[1];c.speed=x[2]});paint();seek();return true}
+let V=[],L=[],M=null,sel=null,T=0,zoom=40,ratio='9:16',run=0,playing=false,exporting=false,ac,dest,hist=[],redo=[],note='',sample=null,downloads=null,nextId=1;
+if(window.claude){claude.use('sample').then(s=>sample=s);claude.use('downloads').then(d=>downloads=d)}
+const FX={None:'',Cinema:'contrast(1.15) saturate(.85)',Vivid:'saturate(1.6)',Mono:'grayscale(1)',Warm:'sepia(.35)',Cool:'hue-rotate(15deg) saturate(1.1)',Retro:'sepia(.5) contrast(1.2)',Invert:'invert(1)',Dream:'blur(2px) brightness(1.1)'};
+const say=t=>{note=t;const n=$('note');if(n)n.textContent=t};
+const len=c=>(c.out-c.in)/c.speed;
+const total=()=>Math.max(V.reduce((s,c)=>s+len(c),0),...L.map(l=>l.start+l.len),0);
+const base=o=>Object.assign({id:nextId++,speed:1,vol:1,filter:'None',bright:100,contrast:100,sat:100,blur:0,scale:100,x:50,y:50,rot:0,opacity:100,flip:false,trans:'None'},o);
+const find=()=>sel==='music'?M:V.concat(L).find(c=>c.id===sel);
+const snap=()=>({V:V.map(c=>({...c})),L:L.map(c=>({...c})),M:M&&{...M}});
+const keep=()=>{hist.push(snap());if(hist.length>50)hist.shift();redo=[]};
+const restore=s=>{V=s.V;L=s.L;M=s.M};
+function load(file){return new Promise((res,rej)=>{const el=document.createElement('video');el.preload='auto';el.playsInline=true;el.file=file;el.src=URL.createObjectURL(file);el.onloadedmetadata=()=>isFinite(el.duration)?res({name:file.name,el,in:0,out:el.duration,dur:el.duration}):rej();el.onerror=rej;el.onseeked=()=>{if(!playing)draw()}})}
+const image=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.file=f;i.src=URL.createObjectURL(f)});
+async function audio(file){
+ const ctx=new AudioContext(),buf=await ctx.decodeAudioData(await file.arrayBuffer()),d=buf.getChannelData(0),e=[];
+ for(let i=0;i+1024<=d.length;i+=1024){let s=0;for(let j=i;j<i+1024;j++)s+=d[j]*d[j];e.push(Math.sqrt(s/1024))}
+ const on=e.map((v,i)=>Math.max(0,v-(e[i-1]||0))),fps=buf.sampleRate/1024;let best=0,bpm=120;
+ for(let b=70;b<=180;b++){const lag=fps*60/b;let s=0;for(let i=Math.ceil(lag);i<on.length;i++)s+=on[i]*on[i-Math.round(lag)];if(s>best){best=s;bpm=b}}
+ ctx.close();return{name:file.name,el:Object.assign(new Audio(URL.createObjectURL(file)),{file}),bpm,dur:buf.duration,vol:.8,start:0};
+}
+const at=t=>{let s=0;for(const c of V){if(t<s+len(c))return{c,local:t-s};s+=len(c)}return null};
+function wire(o){if(ac&&!o.el.gain){const g=ac.createGain();ac.createMediaElementSource(o.el).connect(g);g.connect(ac.destination);g.connect(dest);o.el.gain=g}if(o.el.gain)o.el.gain.gain.value=o.vol}
+function draw(){
+ const cv=$('cv');if(!cv)return;const[w,h]={'9:16':[720,1280],'16:9':[1280,720],'1:1':[900,900],'4:5':[864,1080]}[ratio];
+ const W=Math.round(w*res),H=Math.round(h*res);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const g=cv.getContext('2d');g.setTransform(res,0,0,res,0,0);g.fillStyle='#000';g.fillRect(0,0,w,h);const now=at(T);
+ if(now){const{c,local}=now,m=c.img||c.el,mw=m.videoWidth||m.width,mh=m.videoHeight||m.height,p=Math.min(1,local/.5),k=Math.max(w/mw,h/mh)*c.scale/100*(c.trans==='Zoom'?1.4-.4*p:1);
+  g.save();g.globalAlpha=c.opacity/100*(c.trans==='Fade'?p:1);
+  g.filter=`${FX[c.filter]} brightness(${c.bright}%) contrast(${c.contrast}%) saturate(${c.sat}%) blur(${c.blur}px)`;
+  g.translate(w*c.x/100+(c.trans==='Slide'?w*(1-p):0),h*c.y/100);g.rotate(c.rot*Math.PI/180);g.scale(c.flip?-1:1,1);
+  if(mw)g.drawImage(m,-mw*k/2,-mh*k/2,mw*k,mh*k);g.restore()}
+ for(const l of L){if(T<l.start||T>=l.start+l.len)continue;const q=Math.min(1,(T-l.start)/.4);g.save();g.globalAlpha=l.opacity/100*(l.anim==='Fade'?q:1);g.translate(w*l.x/100,h*l.y/100+(l.anim==='Slide up'?80*(1-q):0));if(l.anim==='Pop'){const z=.3+.7*q;g.scale(z,z)}g.rotate(l.rot*Math.PI/180);
+  if(l.img){const iw=w*.4*l.scale/100,ih=iw*l.img.height/l.img.width;g.drawImage(l.img,-iw/2,-ih/2,iw,ih)}
+  else{g.font=`800 ${(l.kind==='sticker'?140:60)*l.scale/100}px Sora,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='#000';if(l.kind==='text')g.strokeText(l.text,0,0);g.fillStyle=l.color||'#ffffff';g.fillText(l.text,0,0)}
+  g.restore()}
+ if(mark){g.font='600 32px Sora,sans-serif';g.fillStyle='#fffa';g.textAlign='right';g.fillText(mark,w-24,48)}
+}
+function seek(){const n=at(T);if(n&&n.c.el){const want=n.c.in+n.local*n.c.speed;if(Math.abs(n.c.el.currentTime-want)>.03)n.c.el.currentTime=want}draw();head()}
+function head(){const p=$('ph');if(p){p.style.left=T*zoom+'px';$('clock').textContent=T.toFixed(1)+' / '+total().toFixed(1)+' s'}}
+function stop(){run++;playing=false;V.forEach(c=>c.el&&c.el.pause());if(M)M.el.pause()}
+async function play(rec){
+ if(exporting)return;if(!total())return say('Add a clip first.');
+ if(rec&&!downloads)return say('Export is not available in this view.');
+ stop();const my=run;let r;const chunks=[];
+ try{
+  ac=ac||new AudioContext();dest=dest||ac.createMediaStreamDestination();await ac.resume();
+  if(rec||T>=total()-.05)T=0;playing=true;
+  if(rec){exporting=true;const s=$('cv').captureStream(fps);dest.stream.getAudioTracks().forEach(t=>s.addTrack(t));r=new MediaRecorder(s);r.ondataavailable=e=>chunks.push(e.data);r.start();say('Exporting in real time. Keep this tab open.')}
+  const t0=performance.now()-T*1000;let cur;
+  await new Promise(done=>(function tick(){
+   if(my!==run)return done();T=(performance.now()-t0)/1000;if(T>=total()){T=total();return done()}
+   const n=at(T),c=n&&n.c;if(cur&&cur!==c&&cur.el)cur.el.pause();cur=c;
+   if(c&&c.el){wire(c);const want=c.in+n.local*c.speed;c.el.playbackRate=c.speed;if(Math.abs(c.el.currentTime-want)>.3)c.el.currentTime=want;if(c.el.paused)c.el.play().catch(()=>{})}
+   if(M){const mt=T-M.start;if(mt>=0&&mt<M.dur){wire(M);const f=M.fade||0;if(f&&M.el.gain)M.el.gain.gain.value=M.vol*Math.max(0,Math.min(1,mt/f,(Math.min(total(),M.start+M.dur)-T)/f));if(M.el.paused){M.el.currentTime=mt;M.el.play().catch(()=>{})}}else M.el.pause()}
+   draw();head();requestAnimationFrame(tick)})());
+  V.forEach(c=>c.el&&c.el.pause());if(M)M.el.pause();playing=false;
+  if(r){const end=new Promise(x=>r.onstop=x);r.stop();await end;if(my===run){await downloads.save({filename:'viralai.'+(r.mimeType.includes('mp4')?'mp4':'webm'),data:new Blob(chunks,{type:r.mimeType})});say('Export saved.')}}
+ }catch(e){say('Playback or export failed. Try a shorter MP4.')}
+ if(r&&r.state!=='inactive')r.stop();exporting=false;
+}
+const block=(o,left,l,cls,label)=>`<div class="blk ${cls} ${sel===o?'on':''}" data-id="${o}" style="left:${left*zoom}px;width:${Math.max(14,l*zoom)}px">${esc(label)}<i></i></div>`;
+const slider=(c,k,label,min,max,step=1)=>`<label>${label}<input type="range" data-p="${k}" min="${min}" max="${max}" step="${step}" value="${c[k]}"></label>`;
+const choose=(c,k,label,list)=>`<label>${label}<select data-p="${k}">${list.map(v=>`<option ${String(c[k])===String(v)?'selected':''}>${v}</option>`).join('')}</select></label>`;
+function paint(){
+ if(!$('tl'))return;let s=0;const vids=V.map(c=>{const h=block(c.id,s,len(c),'v',c.name);s+=len(c);return h}).join('');
+ const row=k=>L.filter(l=>l.kind===k).map(l=>block(l.id,l.start,l.len,k,l.text||l.name)).join('');
+ $('tl').style.width=Math.max(600,total()*zoom+120)+'px';
+ $('tl').innerHTML=`<div class="ruler">${Array.from({length:Math.ceil(total())+10},(_,i)=>`<span style="left:${i*zoom}px">${i%5?'·':i+'s'}</span>`).join('')}</div>
+ <div class="trk">${vids}</div><div class="trk">${row('text')}</div><div class="trk">${row('sticker')}</div><div class="trk">${row('overlay')}</div><div class="trk">${M?block('music',M.start,M.dur,'a',M.name+' ('+M.bpm+' BPM)'):''}</div><b id="ph"></b>`;
+ const c=find();let h='<p class="muted">Tap a block on the timeline to edit it.</p>';
+ if(c&&sel==='music')h=slider(c,'vol','Volume',0,1,.05)+slider(c,'start','Starts at (s)',0,60,.5)+slider({fade:0,...c},'fade','Fade in and out (s)',0,5,.5);
+ else if(c){const vid=V.includes(c);h='';
+  if(c.kind==='text'||c.kind==='sticker')h+=`<label>Text<input type="text" data-p="text" value="${esc(c.text)}"></label><label>Colour<input type="color" data-p="color" value="${c.color||'#ffffff'}"></label>`+choose({anim:'None',...c},'anim','Animation',['None','Fade','Pop','Slide up']);
+  if(vid)h+=choose(c,'speed','Speed',[.25,.5,1,1.5,2,4])+slider(c,'vol','Volume',0,1,.05)+choose(c,'filter','Filter',Object.keys(FX))+choose(c,'trans','Transition in',['None','Fade','Zoom','Slide'])+slider(c,'bright','Brightness',0,200)+slider(c,'contrast','Contrast',0,200)+slider(c,'sat','Saturation',0,200)+slider(c,'blur','Blur',0,20);
+  h+=slider(c,'scale','Size / crop zoom',20,300)+slider(c,'x','Left to right',0,100)+slider(c,'y','Top to bottom',0,100)+slider(c,'rot','Rotate',-180,180)+slider(c,'opacity','Opacity',0,100);
+  if(vid)h+='<button class="alt" data-e="flip">Mirror</button>'}
+ $('insp').innerHTML=h;head();
+}
+const btn=(a,t)=>`<button class="alt" data-e="${a}">${t}</button>`;
+const pickFile=(k,t,a)=>`<label class="pick">+ ${t}<input type="file" data-f="${k}" accept="${a}" ${k==='media'?'multiple':''} hidden></label>`;
+function editor(){
+ queueMicrotask(()=>{paint();seek()});
+ return `<div class="row">${pickFile('media','Video or photo','video/*,image/*')}${pickFile('music','Music','audio/*')}${pickFile('overlay','Overlay image','image/*')}<select data-e="ratio" aria-label="Aspect ratio">${['9:16','16:9','1:1','4:5'].map(r=>`<option ${r===ratio?'selected':''}>${r}</option>`).join('')}</select><select data-e="preset" aria-label="Style preset"><option value="">Style preset</option>${Object.keys(PRESETS).map(n=>`<option>${n}</option>`).join('')}</select><select data-e="res" aria-label="Resolution"><option value="1" ${res===1?'selected':''}>720p</option><option value="1.5" ${res===1.5?'selected':''}>1080p</option></select><select data-e="fps" aria-label="Frame rate"><option value="30" ${fps===30?'selected':''}>30 fps</option><option value="60" ${fps===60?'selected':''}>60 fps</option></select><input type="text" data-e="mark" placeholder="Watermark" aria-label="Watermark" value="${esc(mark)}"><button data-e="export">Export</button></div>
+ <div class="stage"><canvas id="cv"></canvas><div id="insp" class="card"></div></div>
+ <div class="row">${btn('play','Play')}${btn('pause','Pause')}<span id="clock"></span>${btn('undo','Undo')}${btn('redo','Redo')}${btn('split','Split')}${btn('dup','Duplicate')}${btn('del','Delete')}${btn('freeze','Freeze frame')}${btn('text','Text')}${['🔥','⭐','😂','❤️','⚽'].map(s=>`<button class="alt" data-e="st" data-s="${s}">${s}</button>`).join('')}${btn('sync','Auto beat sync')}<label>Zoom<input type="range" data-e="zoom" min="10" max="150" value="${zoom}"></label></div>
+ <div class="scroll"><div id="tl"></div></div><p role="status" id="note">${esc(note)}</p>
+ <div class="row"><input type="text" id="prompt" placeholder="Ask AI: make it cinematic and energetic" aria-label="AI edit request" style="flex:1">${btn('ai','Apply with AI')}</div>`;
+}
+const overlay=o=>{keep();const l=base(Object.assign({start:T,len:3},o));L.push(l);sel=l.id;paint();draw()};
+const main=$('main');
+main.addEventListener('change',async e=>{
+ const k=e.target.dataset.f;if(!k||!e.target.files.length)return;const files=[...e.target.files];e.target.value='';say('Loading...');
+ try{
+  if(k==='media')for(const f of files){const c=f.type.startsWith('image/')?{name:f.name,img:await image(f),in:0,out:3,dur:30}:await load(f);keep();V.push(base(c));sel=V[V.length-1].id}
+  if(k==='music'){const m=await audio(files[0]);keep();stop();M=m;sel='music'}
+  if(k==='overlay')overlay({kind:'overlay',img:await image(files[0]),name:files[0].name});
+  say('');paint();seek();
+ }catch(x){say('Could not read that file.')}
+});
+main.addEventListener('input',e=>{
+ const d=e.target.dataset,v=e.target.value;
+ if(d.e==='preset')preset(v);if(d.e==='res'){res=+v;draw()}if(d.e==='fps')fps=+v;if(d.e==='mark'){mark=v;draw()}
+ if(d.e==='zoom'){zoom=+v;paint()}
+ if(d.e==='ratio'){ratio=v;draw()}
+ const c=find(),k=d.p;if(!c||!k)return;
+ c[k]=['text','color','filter','trans','anim'].includes(k)?v:+v;if(c.el&&c.el.gain)c.el.gain.gain.value=c.vol;draw();
+});
+main.addEventListener('focusin',e=>{if(e.target.dataset.p)keep()});
+main.addEventListener('change',e=>{if(e.target.dataset.p){paint();draw()}});
+main.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-e]');if(!b||b.tagName!=='BUTTON')return;const a=b.dataset.e,c=find(),vid=V.includes(c);
+ if(exporting&&a!=='pause')return;
+ if(a==='play')return play();if(a==='export')return play(true);if(a==='pause'){stop();return}
+ stop();
+ if(a==='undo'&&hist.length){redo.push(snap());restore(hist.pop())}
+ if(a==='redo'&&redo.length){hist.push(snap());restore(redo.pop())}
+ if(a==='text')return overlay({kind:'text',text:'Your text'});
+ if(a==='st')return overlay({kind:'sticker',text:b.dataset.s});
+ if(a==='flip'&&c){keep();c.flip=!c.flip}
+ if(a==='del'&&c){keep();if(sel==='music')M=null;else{V=V.filter(x=>x!==c);L=L.filter(x=>x!==c)}sel=null}
+ if(a==='dup'&&c&&sel!=='music'){keep();const n={...c,id:nextId++};if(vid){if(c.el){const m=await load(await(await fetch(c.el.src)).blob()).catch(()=>null);if(!m)return say('Could not copy this clip.');n.el=m.el}V.splice(V.indexOf(c)+1,0,n)}else{n.start+=n.len;L.push(n)}sel=n.id}
+ if(a==='split'||a==='freeze'){const now=at(T);if(!now||now.local<.1)return say('Move the playhead inside a clip first.');const{c:x,local}=now,cut=x.in+local*x.speed,i=V.indexOf(x);
+  let el=x.el;if(el){const m=await load(await(await fetch(el.src)).blob()).catch(()=>null);if(!m)return say('Could not split this clip.');el=m.el}
+  const second={...x,id:nextId++,el,in:cut};let still;
+  if(a==='freeze'){const f=document.createElement('canvas'),m=x.img||x.el;f.width=m.videoWidth||m.width;f.height=m.videoHeight||m.height;f.getContext('2d').drawImage(m,0,0);still={...x,id:nextId++,el:null,img:f,in:0,out:2,dur:30,speed:1,trans:'None'}}
+  keep();V[i]={...x,out:cut};V.splice(i+1,0,...(still?[still,second]:[second]))}
+ if(a==='sync'){if(!V.length||!M)return say('Add clips and music first.');keep();const beat=240/M.bpm,src=V.slice(),pos=src.map(x=>x.in),out=[];
+  for(let t=0,i=0;t<Math.min(30,M.dur)&&i<60;i++){const k=i%src.length,x=src[k],l=beat*x.speed;if(pos[k]+l>x.out)pos[k]=x.in;const el=x.el&&(await load(await(await fetch(x.el.src)).blob())).el;const n={...x,id:nextId++,el,in:pos[k],out:Math.min(x.out,pos[k]+l)};out.push(n);pos[k]+=l;t+=len(n)}
+  V=out;M.start=0;say('Cut to the beat at about '+M.bpm+' BPM.')}
+ if(a==='ai'){const q=$('prompt').value.trim();if(!q)return;if(!sample)return say('AI is not available in this view.');if(!V.length)return say('Add a clip first.');say('Thinking...');
+  try{const r=await sample.json(`Video edit request: ${q}. Reply only JSON {"filter":one of ${Object.keys(FX)},"trans":"None"|"Fade"|"Zoom"|"Slide","speed":0.5|1|1.5,"title":"short title"}`);keep();V.forEach(x=>{x.filter=r.filter in FX?r.filter:'None';x.trans=['Fade','Zoom','Slide'].includes(r.trans)?r.trans:'None';x.speed=[.5,1,1.5].includes(r.speed)?r.speed:1});if(r.title)L.push(base({kind:'text',text:String(r.title).slice(0,50),start:0,len:3,y:80}));say('AI edit applied. Press Undo to reverse it.')}catch(x){say('The AI request did not work.')}}
+ paint();seek();
+});
+main.addEventListener('pointerdown',e=>{
+ const tl=e.target.closest('#tl');if(!tl||exporting)return;stop();
+ const el=e.target.closest('.blk'),x0=e.clientX,time=ev=>Math.max(0,Math.min(total(),(ev.clientX-tl.getBoundingClientRect().left)/zoom));
+ if(!el){const mv=ev=>{T=time(ev);seek()};mv(e);const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up);return}
+ sel=el.dataset.id==='music'?'music':+el.dataset.id;const c=find(),trim=e.target.tagName==='I',was={...c};
+ const up=ev=>{removeEventListener('pointerup',up);removeEventListener('pointercancel',up);const d=(ev.clientX-x0)/zoom;
+  if(Math.abs(ev.clientX-x0)>4){keep();
+   if(V.includes(c)){if(trim)c.out=Math.max(c.in+.2,Math.min(c.dur,was.out+d*c.speed));else{const t=time(ev);V.splice(V.indexOf(c),1);let s=0,i=0;while(i<V.length&&s+len(V[i])/2<t)s+=len(V[i++]);V.splice(i,0,c)}}
+   else if(trim&&sel!=='music')c.len=Math.max(.3,was.len+d);else if(!trim)c.start=Math.max(0,was.start+d)}
+  paint();seek()};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+});
+</script>
+<script>
+let aiOut={};
+const out=k=>`<div id="out" class="card" style="white-space:pre-wrap">${esc(aiOut[k]||'Results appear here.')}</div>`;
+async function ask(key,prompt,images){
+ const show=t=>{aiOut[key]=t;if(current()===key&&$('out'))$('out').textContent=t};
+ if(!sample)return show('AI is not available in this view.');
+ show('Thinking...');
+ try{const opts={cache:false,onText:({text})=>show(text)};if(images)opts.images=images;await sample(prompt,opts)}
+ catch(e){show(e.code==='rate_limited'?'Too many requests. Wait a moment and try again.':'The AI request did not work.')}
+}
+const stats=()=>data.stats||(data.stats=[]), posts=()=>data.posts||(data.posts=[]);
+const field=(id,label,type='text')=>`<label>${label}<br><input type="${type}" id="${id}" style="font:inherit;padding:8px;max-width:100%"></label>`;
+const custom={
+ 'manual-editor':editor,
+ 'ai-editor':editor,
+ home:()=>`<h1>Dashboard</h1><section class="card">${actions}</section><div class="grid">${[['manual-editor','Edit a video'],['analyzer','Analyze a video'],['autopilot','Write captions'],['analytics','Track results']].map(x=>`<a class="card tile" href="#${x[0]}">${x[1]}</a>`).join('')}</div><section class="card"><h2>Recent projects</h2>${list(data.projects.slice(0,5))}</section>`,
+ analyzer:()=>`<h1>AI Video Analyzer</h1><p class="muted">The AI looks at 4 still frames. It cannot hear audio or judge motion, so the score is a rough estimate, not a view prediction.</p>${pick('analyze','Choose a video','video/*')}${out('analyzer')}`,
+ autopilot:()=>`<h1>Auto Pilot</h1><p class="muted">Write captions and plan posts. Automatic publishing is not connected, so you post them yourself.</p><section class="card">${field('topic','What is your video about?')}<p></p><button data-x="caption">Write captions and hashtags</button></section>${out('autopilot')}
+ <section class="card"><h2>Post plan</h2><div class="row">${field('ptitle','Title')}${field('pwhen','When','datetime-local')}<button data-x="addpost">Add to plan</button></div>${posts().map((p,i)=>`<div class="row item"><div>${esc(p.t)}<br><span class="muted">${esc(p.w.replace('T',' '))}, not posted automatically</span></div><button class="alt" data-x="rmpost" data-i="${i}">Cancel</button></div>`).join('')}</section>`,
+ analytics:()=>{const max=Math.max(1,...stats().map(s=>s.v));return `<h1>Analytics</h1><p class="muted">Numbers you type in from each app. Nothing is pulled automatically.</p><section class="card"><div class="row">${field('st','Video title')}${field('sv','Views','number')}${field('sl','Likes','number')}<button data-x="addstat">Add result</button></div></section><section class="card">${stats().map((s,i)=>`<div class="item">${esc(s.t)}: ${s.v} views, ${s.l} likes<div style="height:10px;background:var(--electric);width:${s.v/max*100}%"></div><button class="alt" data-x="rmstat" data-i="${i}">Remove</button></div>`).join('')||'No results yet.'}</section>`},
+ coach:()=>`<h1>AI Growth Coach</h1><p class="muted">Uses only the results you added in Analytics.</p><button data-x="coach">Get advice</button>${out('coach')}`,
+ accounts:()=>`<h1>Social Accounts</h1><section class="card"><p>Not connected. This needs a hosted server and developer approval:</p><p>YouTube: Google Cloud project with the YouTube Data API.<br>Instagram: Meta developer app, professional account and app review.<br>TikTok: TikTok developer app and Content Posting API approval.</p></section>`
+};
+const baseView=view; view=k=>custom[k]?custom[k]():baseView(k);
+window.addEventListener('hashchange',stop);
+$('main').addEventListener('change',async e=>{
+ const t=e.target;
+ const k=t.dataset.file; if(!k||!t.files.length)return;
+ try{
+  if(k==='analyze'){
+   const c=await load(t.files[0]),cv=document.createElement('canvas'),g=cv.getContext('2d'),frames=[];cv.width=360;cv.height=Math.round(360*c.el.videoHeight/c.el.videoWidth);
+   for(const p of [.02,.35,.65,.95]){await new Promise(r=>{c.el.onseeked=r;c.el.currentTime=c.dur*p});g.drawImage(c.el,0,0,cv.width,cv.height);frames.push(await new Promise(r=>cv.toBlob(r,'image/jpeg',.8)))}
+   if(sample&&!(await sample.limits()).images){aiOut.analyzer='Image analysis is not available here.';render();return}
+   ask('analyzer',`These are 4 frames in order from a ${Math.round(c.dur)} second social video. In plain text give a viral potential score out of 100 (an estimate), strengths, weaknesses, improvements, suggested cuts, a better hook, titles and captions. Say what you cannot judge from stills.`,frames);
+  }
+ }catch(err){if(k==='analyze'){aiOut.analyzer='Could not read that file.';render()}}
+});
+$('main').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,i=+b.dataset.i,val=id=>$(id).value.trim();
+ if(x==='caption'&&val('topic'))ask('autopilot',`Video topic: ${val('topic')}. In plain text, write a title, description, caption, relevant hashtags and call to action for each of TikTok, Instagram and YouTube. No promises about views.`);
+ if(x==='addpost'&&val('ptitle')&&val('pwhen')){posts().push({t:val('ptitle'),w:val('pwhen')});save();render()}
+ if(x==='rmpost'){posts().splice(i,1);save();render()}
+ if(x==='addstat'&&val('st')&&val('sv')){stats().push({t:val('st'),v:Math.max(0,+val('sv')),l:Math.max(0,+val('sl'))});save();render()}
+ if(x==='rmstat'){stats().splice(i,1);save();render()}
+ if(x==='coach'){if(!stats().length){aiOut.coach='Add some results in Analytics first.';render()}else ask('coach','Here are my video results: '+JSON.stringify(stats())+'. Give short, plain-text advice based only on these. Say if there is too little data.')}
+});
+render();
+</script>
+<button id="dirBtn" aria-label="Open Director chat">🎬</button>
+<section id="dir" aria-label="Director chat" hidden>
+ <div class="row dhead"><strong>🎬 Director</strong><select id="mode" aria-label="Director mode"><option>Editor</option><option>Growth</option><option>Creative</option><option>Analyst</option><option>Manager</option></select><span><button class="alt" id="dclear">Clear chat</button> <button class="alt" id="dclose">Close</button></span></div>
+ <div id="msgs" aria-live="polite"></div><div id="ask"></div>
+ <div class="row" id="chips"><button class="alt">Give me a soccer edit idea</button><button class="alt">What should I post today?</button><button class="alt">Add a hook to my video</button></div>
+ <div class="row"><input type="text" id="dtext" placeholder="Ask Director" aria-label="Message Director" style="flex:1"><button id="dsend">Send</button></div>
+</section>
+<script>
+const chat=()=>data.chat||(data.chat=[]);let thinking=false,pending=null;
+function bubble(m){const d=document.createElement('div');d.className='msg '+m.role;d.textContent=m.content;$('msgs').append(d);$('msgs').scrollTop=1e9;return d}
+function history(){$('msgs').textContent='';if(!chat().length)bubble({role:'assistant',content:'Hi, I’m Director. Ask me about edits, captions or growth. I ask before changing anything.'});chat().forEach(bubble)}
+function approve(label){return new Promise(res=>{const a=$('ask');a.textContent=label+' ';const done=ok=>{a.textContent='';pending=null;res(ok)};pending=done;
+ for(const[t,ok]of[['Approve',true],['Cancel',false]]){const b=document.createElement('button');b.textContent=t;b.onclick=()=>done(ok);a.append(b,' ')}})}
+const tool=(name,description,props,execute)=>({name,description,inputSchema:{type:'object',properties:props,required:Object.keys(props)},execute});
+const str={type:'string'};
+const gated=async(label,fn)=>await approve(label)?fn():'The user cancelled.';
+const tools=[
+ tool('go_to_page','Open an app page',{page:{type:'string',enum:Object.keys(pages)}},({page})=>{if(!pages[page])throw new Error('Unknown page');location.hash=page;return 'Opened'}),
+ tool('add_text','Add a text overlay at the playhead',{text:str},({text})=>gated('Add text “'+text+'”?',()=>{keep();L.push(base({kind:'text',text:String(text).slice(0,60),start:T,len:3,y:25,anim:'Pop'}));paint();draw();return 'Added'})),
+ tool('apply_preset','Apply a style preset to all video clips',{name:{type:'string',enum:Object.keys(PRESETS)}},({name})=>gated('Apply the '+name+' style?',()=>preset(name)?'Applied':'There are no clips yet.')),
+ tool('plan_post','Add a post to the post plan. It is not published.',{title:str,when:{type:'string',description:'YYYY-MM-DDTHH:MM'}},({title,when})=>gated('Plan “'+title+'” for '+when.replace('T',' ')+'?',()=>{(data.posts||(data.posts=[])).push({t:title,w:when});save();if(current()==='autopilot')render();return 'Added to the plan. The user must post it.'}))
+];
+async function send(text){
+ text=text.trim();if(!text||thinking)return;$('dtext').value='';chat().push({role:'user',content:text});bubble(chat().at(-1));
+ if(!sample){bubble({role:'assistant',content:'AI is not available in this view.'});return}
+ thinking=true;const b=bubble({role:'assistant',content:'Director is typing...'});
+ const info={now:new Date().toString(),page:pages[current()][0],clips:V.map(c=>({name:c.name,seconds:+len(c).toFixed(1),filter:c.filter,speed:c.speed})),text:L.filter(l=>l.text).map(l=>l.text),music:M?{name:M.name,bpm:M.bpm}:null,results:data.stats||[],posts:data.posts||[],analysis:aiOut.analyzer||null};
+ const system='You are Director in '+$('mode').value+' mode, the friendly assistant in VIRALAI: video editor and social strategist. Reply briefly in simple plain text. Use tools to act. You cannot watch or hear clips, publish, or see social accounts (none are connected). Never invent results or promise views. Free plans and paid limits are not active. App data: '+JSON.stringify(info);
+ const turns=chat().slice(-10);while(turns[0].role!=='user')turns.shift();
+ try{const r=await sample([{role:'user',content:system},{role:'assistant',content:'Understood.'},...turns],{tools,cache:false,onText:({text})=>{b.textContent=text;$('msgs').scrollTop=1e9}});
+  b.textContent=r.text;chat().push({role:'assistant',content:r.text});data.chat=chat().slice(-40);save()}
+ catch(e){b.textContent=e.code==='rate_limited'?'Too many requests. Wait a moment.':'I could not answer that. Please try again.'}
+ thinking=false;
+}
+const toggle=open=>{$('dir').hidden=!open;if(open){if(!thinking)history();$('dtext').focus()}};
+$('dirBtn').onclick=()=>toggle($('dir').hidden);$('dclose').onclick=()=>toggle(false);
+$('dclear').onclick=()=>{if(thinking)return;data.chat=[];save();history()};
+$('dsend').onclick=()=>send($('dtext').value);$('dtext').onkeydown=e=>{if(e.key==='Enter')send(e.target.value)};
+$('chips').onclick=e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent)};
+</script>
+<dialog id="help" aria-label="Keyboard shortcuts"><div class="row" style="justify-content:space-between"><strong>Keyboard shortcuts</strong><button class="alt" id="hclose">Close</button></div>
+<p class="muted">Keys work in the editor when you are not typing. Press Change, then press your new keys.</p><input type="text" id="hsearch" placeholder="Search shortcuts" aria-label="Search shortcuts"><div id="hlist"></div><button class="alt" id="hreset">Restore defaults</button></dialog>
+<div id="toast" role="status"></div>
+<script>
+const mac=/Mac|iPhone|iPad/.test(navigator.platform);
+const KEYS={play:['Play or pause',' '],del:['Delete selected','delete'],undo:['Undo','mod+z'],redo:['Redo','mod+shift+z'],copy:['Copy','mod+c'],cut:['Cut','mod+x'],paste:['Paste','mod+v'],dup:['Duplicate','mod+d'],split:['Split at playhead','s'],back:['Back 0.1 s','arrowleft'],fwd:['Forward 0.1 s','arrowright'],back1:['Back 1 s','shift+arrowleft'],fwd1:['Forward 1 s','shift+arrowright'],home:['Go to start','home'],end:['Go to end','end'],all:['Select all','mod+a'],zin:['Zoom in','+'],zout:['Zoom out','-']};
+let clipboard=null,allSel=false,waiting=null,toastTimer;
+const keyOf=a=>(data.keys||{})[a]||KEYS[a][1];
+const label=k=>k.replace('mod+',mac?'⌘ ':'Ctrl+').replace('shift+',mac?'⇧ ':'Shift+').replace('arrowleft','←').replace('arrowright','→').replace(/^ $/,'Space').replace('delete','Del');
+const combo=e=>{let k=e.key.toLowerCase();if(k==='backspace')k='delete';const mod=mac?e.metaKey:e.ctrlKey;return(mod?'mod+':'')+(e.shiftKey&&(mod||k.length>1)?'shift+':'')+k};
+function toast(t){const n=$('toast');n.textContent=t;n.className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.className='',1600)}
+const editing=()=>['manual-editor','ai-editor'].includes(current());
+const press=a=>{const b=document.querySelector('#main button[data-e="'+a+'"]');if(b)b.click()};
+const showAll=()=>{if(allSel)document.querySelectorAll('.blk').forEach(b=>b.classList.add('on'))};
+function paste(){if(!clipboard)return toast('Nothing to paste.');keep();const n={...clipboard.item,id:nextId++};
+ if(clipboard.video){const i=V.findIndex(x=>x.id===sel);V.splice(i<0?V.length:i+1,0,n)}else{n.start=T;L.push(n)}sel=n.id;paint();seek();toast('Clip pasted.')}
+function act(a){
+ if(exporting)return;const c=find(),move={back:-.1,fwd:.1,back1:-1,fwd1:1}[a];
+ if(a==='play'){if(playing)stop();else play();return}
+ if(move||a==='home'||a==='end'){stop();T=a==='home'?0:a==='end'?total():Math.max(0,Math.min(total(),T+move));seek();const p=$('ph');if(p)p.scrollIntoView({block:'nearest',inline:'nearest'});return}
+ if(a==='zin'||a==='zout'){zoom=Math.max(10,Math.min(150,zoom+(a==='zin'?10:-10)));const z=document.querySelector('[data-e=zoom]');if(z)z.value=zoom;paint();return}
+ if(a==='all'){allSel=true;showAll();toast('All selected.');return}
+ if(a==='paste')return paste();
+ if(a==='copy'||a==='cut'){if(!c||sel==='music')return toast('Select a clip first.');clipboard={item:{...c},video:V.includes(c)};if(a==='copy')return toast('Clip copied.');a='del'}
+ if(a==='del'){stop();if(allSel){keep();V=[];L=[];M=null;sel=null;allSel=false;paint();seek();return toast('All clips deleted.')}if(!c)return toast('Select a clip first.');press('del');return toast('Clip deleted.')}
+ if(a==='dup'&&!c)return toast('Select a clip first.');
+ press(a);if((a==='undo'||a==='redo')&&!find()&&V.length){sel=V[V.length-1].id;paint()}toast({undo:'Undone.',redo:'Redone.',dup:'Clip duplicated.',split:'Split at playhead.'}[a]);
+}
+function helpList(){const q=$('hsearch').value.toLowerCase();$('hlist').innerHTML=Object.keys(KEYS).filter(a=>(KEYS[a][0]+label(keyOf(a))).toLowerCase().includes(q)).map(a=>`<div class="row item"><span>${KEYS[a][0]}</span><span><kbd>${esc(label(keyOf(a)))}</kbd> <button class="alt" data-key="${a}">${waiting===a?'Press keys':'Change'}</button></span></div>`).join('')}
+const openHelp=()=>{stop();helpList();$('help').showModal()};
+document.addEventListener('keydown',e=>{
+ const t=e.target,k=combo(e);
+ if($('help').open){if(waiting&&!['shift','control','meta','alt'].includes(e.key.toLowerCase())){e.preventDefault();if(k!=='escape'){if(Object.keys(KEYS).some(a=>a!==waiting&&keyOf(a)===k))toast('That key is already used.');else{(data.keys||(data.keys={}))[waiting]=k;save()}}waiting=null;helpList()}return}
+ if(k==='escape'){if(!$('dir').hidden)$('dclose').click();else{sel=null;allSel=false;if(t.blur)t.blur();if(editing())paint()}return}
+ const typing=t.matches('textarea,select,[contenteditable]')||(t.tagName==='INPUT'&&(t.type!=='range'||/arrow|home|end/.test(k)));
+ if(typing||t.closest('#dir')||e.altKey)return;
+ if(e.key==='?'){e.preventDefault();return openHelp()}
+ if(!editing())return;
+ const a=k==='mod+y'?'redo':k==='='?'zin':Object.keys(KEYS).find(x=>keyOf(x)===k);
+ if(!a)return;e.preventDefault();if(e.repeat&&['play','paste','dup','split'].includes(a))return;act(a);
+},true);
+document.addEventListener('keyup',e=>{if(e.key===' '&&editing()&&e.target.tagName==='BUTTON'&&!e.target.closest('#dir,#help'))e.preventDefault()});
+$('help').onclick=e=>{const b=e.target.closest('[data-key]');if(b){waiting=b.dataset.key;helpList()}};
+$('help').addEventListener('close',()=>waiting=null);
+$('hclose').onclick=()=>$('help').close();$('hsearch').oninput=helpList;$('hreset').onclick=()=>{data.keys={};save();helpList();toast('Defaults restored.')};
+function hints(){const bar=document.querySelector('[data-e=undo]');if(!bar||$('keys'))return;
+ const h=document.createElement('button');h.id='keys';h.className='alt';h.textContent='Shortcuts (?)';h.onclick=openHelp;bar.parentNode.append(h);
+ for(const a of['play','undo','redo','split','dup','del']){const b=document.querySelector('#main button[data-e="'+a+'"]');if(b){const x=document.createElement('kbd');x.textContent=label(keyOf(a));b.append(' ',x)}}
+ bar.parentNode.insertAdjacentHTML('beforeend','<label>Track height<input type="range" min="32" max="70" value="38" oninput="document.documentElement.style.setProperty(\'--trk\',this.value+\'px\')"></label>')}
+const oldView=view;view=k=>{if(k==='manual-editor'||k==='ai-editor')queueMicrotask(hints);return oldView(k)+(k==='prefs'?'<section class="card"><h2>Keyboard shortcuts</h2><button id="openKeys">View and change shortcuts</button></section>':'')};
+$('main').addEventListener('click',e=>{if(e.target.id==='openKeys')openHelp();if(e.target.closest('.blk'))return;allSel=false});
+$('main').addEventListener('pointerdown',e=>{
+ const el=e.target.closest('.blk');if(!el)return;allSel=false;const trim=e.target.tagName==='I',x0=e.clientX,w=el.offsetWidth,id=el.dataset.id;el.classList.add('on','drag');
+ const mv=v=>{const d=v.clientX-x0;if(trim)el.style.width=Math.max(14,w+d)+'px';else el.style.transform='translateX('+d+'px)'};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);el.classList.remove('drag');
+  const c=id==='music'?M:L.find(x=>x.id===+id);if(!c||trim||Math.abs(c.start-(find()||{}).start)>0)return;
+  let s=0;const edges=[0,T,...V.map(v=>s+=len(v))],near=edges.find(x=>Math.abs(x-c.start)*zoom<8);if(near!==undefined){c.start=near;paint()}};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);
+});
+$('main').addEventListener('dragover',e=>{if(editing())e.preventDefault()});
+$('main').addEventListener('drop',async e=>{if(!editing())return;e.preventDefault();
+ for(const f of e.dataTransfer.files){try{if(f.type.startsWith('audio/')){const m=await audio(f);keep();M=m;sel='music'}else{const c=f.type.startsWith('image/')?{name:f.name,img:await image(f),in:0,out:3,dur:30}:await load(f);keep();V.push(base(c));sel=V.at(-1).id}toast('Added '+f.name)}catch(x){toast('Could not read '+f.name)}}paint();seek()});
+window.addEventListener('hashchange',()=>{allSel=false;const m=$('main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')});
+render();
+</script>
+<div id="saved" role="status"></div>
+<script>
+pages.templates=['Templates'];pages.ideas=['Ideas and Calendar'];
+let db,ready=false,lastSig='',saving=false,month=0,ideas=[],ideaNote='',newAsk=false;
+const ids=new WeakMap(),stored=new Set();
+const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const st=m=>db.transaction('s',m).objectStore('s');
+const status=t=>$('saved').textContent=t;
+const media=o=>{if(!o)return null;if(!ids.has(o))ids.set(o,'m'+Date.now().toString(36)+Math.random().toString(36).slice(2));return ids.get(o)};
+const pack=c=>({...c,el:undefined,img:undefined,elKey:media(c.el),imgKey:media(c.img)});
+async function autosave(){
+ if(!ready||saving||exporting)return;
+ const state={V:V.map(pack),L:L.map(pack),M:M&&pack(M),ratio,mark},sig=JSON.stringify(state);if(sig===lastSig)return;
+ saving=true;status('Saving...');
+ try{
+  for(const c of [...V,...L,M])for(const o of c?[c.el,c.img]:[]){if(!o)continue;const k=media(o);if(stored.has(k))continue;
+   const blob=o.file||await new Promise(r=>o.toBlob(r));await req(st('readwrite').put(blob,k));stored.add(k)}
+  await new Promise((res,rej)=>{const t=db.transaction('s','readwrite');t.objectStore('s').put(state,'project');t.oncomplete=res;t.onabort=t.onerror=rej});
+  lastSig=sig;status('Saved on this device');
+ }catch(e){status('Not saved. Export your video before leaving.')}
+ saving=false;
+}
+async function recover(){
+ try{
+  const open=indexedDB.open('viralai',1);open.onupgradeneeded=()=>open.result.createObjectStore('s');db=await req(open);
+  const state=await req(st('readonly').get('project'));
+  if(state&&!V.length&&!L.length&&!M){
+   const cache={},used=new Set(['project']);
+   const get=(k,fn)=>{used.add(k);return cache[k]||(cache[k]=(async()=>{const o=await fn(await req(st('readonly').get(k)));ids.set(o,k);stored.add(k);return o})())};
+   const un=async c=>{const{elKey,imgKey,...x}=c;if(imgKey)x.img=await get(imgKey,image);if(elKey)x.el=await get(elKey,async b=>(await load(b)).el);return x};
+   const v=await Promise.all(state.V.map(un)),l=await Promise.all(state.L.map(un));
+   let m=null;if(state.M){const{elKey,...x}=state.M;x.el=await get(elKey,async b=>Object.assign(new Audio(URL.createObjectURL(b)),{file:b}));m=x}
+   V=v;L=l;M=m;ratio=state.ratio;mark=state.mark;nextId=Math.max(0,...V.concat(L).map(c=>c.id))+1;
+   for(const k of await req(st('readonly').getAllKeys()))if(!used.has(k))st('readwrite').delete(k);
+   status('Project recovered');if(editing()){paint();seek()}
+  }
+  ready=true;setInterval(autosave,1500);
+ }catch(e){status('Autosave is not available. Export before leaving.')}
+}
+const TEMPLATES=[
+ ['Matchday hype','Soccer','Hype','9:16',15,'Easy',['MATCHDAY','WATCH THIS']],['Highlight reel','Sports','Sports','9:16',30,'Easy',['TOP PLAYS','Which was best?']],
+ ['Montage','Gaming','Gaming','16:9',30,'Medium',['NO WAY','GG']],['Film look','Cinematic','Cinematic','16:9',30,'Medium',['A short story']],
+ ['Street drop','Promo','Velocity','9:16',15,'Medium',['NEW DROP','Shop now']],['Trip diary','Travel','Aesthetic','4:5',30,'Easy',['Take me back']]];
+const allT=()=>TEMPLATES.concat(data.templates||[]);
+function useTemplate(t){const[name,,style,r,secs,,texts]=t;keep();ratio=r;const P=PRESETS[style]||PRESETS.Minimalist;
+ V.forEach(c=>{c.filter=P[0];c.trans=P[1];c.speed=P[2]});L=L.filter(l=>l.kind!=='text');
+ texts.forEach((text,i)=>L.push(base({kind:'text',text,start:i?Math.max(3,secs-3):0,len:3,y:i?80:20,anim:'Pop'})));location.hash='manual-editor'}
+const nb=(a,t,i)=>`<button class="alt" data-n="${a}" data-i="${i}">${t}</button>`;
+const day=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function calendar(){const n=new Date(),f=new Date(n.getFullYear(),n.getMonth()+month,1),count=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),ym=day(f).slice(0,7),P=data.posts||[];
+ return `<section class="card"><div class="row">${nb('prev','Previous')}<h2 style="margin:0">${f.toLocaleString('en',{month:'long',year:'numeric'})}</h2>${nb('next','Next')}</div><div class="cal">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<b>${d}</b>`).join('')}${'<span></span>'.repeat(f.getDay())}${Array.from({length:count},(_,i)=>{const d=ym+'-'+String(i+1).padStart(2,'0');return `<div>${i+1}${P.filter(p=>p.w.startsWith(d)).map(p=>`<em>${esc(p.t)}</em>`).join('')}</div>`}).join('')}</div>
+ ${P.map((p,i)=>`<div class="row item"><span>${esc(p.t)}</span><input type="datetime-local" data-move="${i}" value="${esc(p.w)}" aria-label="Move post">${nb('unplan','Remove',i)}</div>`).join('')||'<p class="muted">Nothing planned yet.</p>'}</section>`}
+const nextMove=()=>{const soon=(data.posts||[]).filter(p=>p.w>=day(new Date())).sort((a,b)=>a.w.localeCompare(b.w))[0];
+ const m=V.length?['Finish your current edit and export it.','manual-editor']:soon?['Get “'+soon.t+'” ready to post.','manual-editor']:['Get a video idea and start your next project.','ideas'];
+ return `<section class="card hero"><h2>Your next move</h2><p>${esc(m[0])}</p><a href="#${m[1]}" style="color:var(--blue)">Start</a></section>`};
+const older=view;view=k=>{
+ if(k==='templates')return `<h1>Templates</h1><p class="muted">A template sets the shape, look and titles. Add your own clips in the editor. Length is a guide.</p><div class="row">${nb('savet','Save current edit as template')}</div><div class="grid">${allT().map((t,i)=>`<div class="card"><h2>${esc(t[0])}</h2><p class="muted">${esc(t[1])}<br>${t[2]} style, ${t[3]}, about ${t[4]} s<br>${t[5]}, any music you have rights to</p>${nb('use','Use template',i)}</div>`).join('')}</div>`;
+ if(k==='ideas')return `<h1>Ideas and Calendar</h1><section class="card"><div class="row"><select id="cat" aria-label="Category">${['Soccer','Gaming','Fitness','Lifestyle','Business','Fashion','Travel','Entertainment'].map(c=>`<option>${c}</option>`).join('')}</select>${nb('ideas','Get video ideas')}<span>${esc(ideaNote)}</span></div>${ideas.map((x,i)=>`<div class="item"><strong>${esc(x.title)}</strong><br>Hook: ${esc(x.hook)}<br>Shots: ${esc(x.shots)}<br><span class="muted">${esc(x.caption)}</span><div class="row">${nb('make','Start this project',i)}${nb('plan','Plan for tomorrow',i)}</div></div>`).join('')}</section>${calendar()}`;
+ return (k==='home'?nextMove():'')+(k==='manual-editor'?`<div class="row">${nb('new',newAsk?'Confirm: clear timeline':'New edit')}</div>`:'')+older(k)};
+$('main').addEventListener('click',async e=>{
+ if(e.target.textContent==='Confirm clear all'){ready=false;V=[];L=[];M=null;if(db)st('readwrite').clear();setTimeout(()=>{ready=!!db;lastSig=''},500)}
+},true);
+$('main').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-n]');if(!b)return;const a=b.dataset.n,i=+b.dataset.i;
+ if(a==='new'){if(newAsk){stop();keep();V=[];L=[];M=null;sel=null;T=0}newAsk=!newAsk}
+ if(a==='use')return useTemplate(allT()[i]);
+ if(a==='savet'){const t=L.filter(l=>l.kind==='text').map(l=>l.text);(data.templates||(data.templates=[])).push(['My template '+(data.templates.length+1),'Saved by you','Minimalist',ratio,Math.round(total())||15,'Easy',t]);save()}
+ if(a==='prev')month--;if(a==='next')month++;
+ if(a==='unplan'){data.posts.splice(i,1);save()}
+ if(a==='plan'){const d=new Date();d.setDate(d.getDate()+1);(data.posts||(data.posts=[])).push({t:ideas[i].title,w:day(d)+'T17:00'});save();toast('Added to calendar.')}
+ if(a==='make'){keep();L.push(base({kind:'text',text:ideas[i].hook,start:0,len:3,y:20,anim:'Pop'}));addProject(ideas[i].title);location.hash='manual-editor';return}
+ if(a==='ideas'){const cat=$('cat').value;if(!sample){ideaNote='AI is not available in this view.'}else{ideaNote='Thinking...';render();$('cat').value=cat;
+   try{const r=await sample.json(`Give 3 short social video ideas about ${cat}. Reply only with a JSON array of {"title","hook","shots","caption"}, all strings; caption includes hashtags.`,{cache:false});ideas=r.slice(0,3);ideaNote=''}catch(x){ideaNote='The AI request did not work.'}}
+  if(current()==='ideas'){render();$('cat').value=cat}return}
+ render();
+});
+$('main').addEventListener('change',e=>{const i=e.target.dataset.move;if(i!==undefined&&e.target.value){data.posts[i].w=e.target.value;save();render()}});
+window.addEventListener('hashchange',()=>{newAsk=false});
+addEventListener('pagehide',autosave);
+render();recover();
+</script>
+</body>
+</html>
